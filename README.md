@@ -1,4 +1,4 @@
-# Mechanical Team Task Request & Tracker
+# Mechanical Team Task Tracker
 
 A shared workspace for fabrication, CAD, testing, and 3D-printing requests for the UIU Mars Rover Team's Mechanical Team. The Request Form opens first. Describe the job in **Task Description**, then manage it in the Kanban board or request register. The hosted app stores requests and reports in Vercel Private Blob.
 
@@ -28,7 +28,7 @@ The local server listens on `127.0.0.1:4173` by default. It stores data in `.loc
 
 ## Monthly reports
 
-**Monthly Reports** lists the current month and the archived months in Dhaka time. Each report covers requests submitted within that calendar month. It counts received, completed, open, overdue, and removed requests and shows breakdowns by status, category, and assignee. Removed requests count toward submissions during the open month. Breakdown tables show the requests present at report time.
+**Monthly Reports** lists the current month and the archived months in Dhaka time. Each report covers requests submitted within that calendar month. It displays received, completed, open, and overdue requests and shows breakdowns by status, category, and assignee. Deleted requests remain accounted for internally so the received total stays historically accurate, but the Removed metric is not displayed. Breakdown tables show the requests present at report time.
 
 The schedule closes the previous month at 00:10 on the first day of the new month in Dhaka. The next workspace read or write also closes any outstanding months. Saved months stay fixed after closing. An old backup can fill missing historical months with the statuses in that backup. A report built from imported data uses the available backup values for its historical totals.
 
