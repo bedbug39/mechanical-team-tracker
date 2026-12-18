@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-view="intake">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Request, assign, and track mechanical fabrication, CAD, and 3D printing work.">
+  <title>UIU Mars Rover Team | Mechanical Team Tracker</title>
+  <link rel="icon" type="image/webp" href="uiu-mars-rover-team.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10 2h4l.5 2.6 1.7.7 2.2-1.5 2.8 2.8-1.5 2.2.7 1.7 2.6.5v2l-2.6.5-.7 1.7 1.5 2.2-2.8 2.8-2.2-1.5-1.7.7-.5 2.6h-4l-.5-2.6-1.7-.7-2.2 1.5-2.8-2.8 1.5-2.2-.7-1.7L1 13v-2l2.6-.5.7-1.7-1.5-2.2 2.8-2.8 2.2 1.5 1.7-.7L10 2Z"/><circle cx="12" cy="12" r="3.25"/></symbol>
+    <symbol id="i-spanner" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 8l-7 6.9a2.1 2.1 0 0 1-3-3l6.9-7a6 6 0 0 1 8-7.9l-3.8 3.8Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16M6 8v4m6-4v7m6-7v3"/></symbol>
+    <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6m-8 3v7m-3.5-3.5h7"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l2.8-6.5L13 18l2.7-6H22"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.1a8.5 8.5 0 0 1-10.9-10.9 9 9 0 1 0 10.9 10.9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 13h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 16h6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 4h16l2 9v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5Zm-2 9h6l1.5 2h5l1.5-2h6"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><rect x="7" y="15" width="10" height="6" rx="1"/><path d="M7 7V3h10v4M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M6 12h.1"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 6v6l3 2M4.2 7.5h.1m3.1-3.3h.1"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+    <symbol id="i-rate" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-4 3 2 5-6m-4 0h4v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14.8a3 3 0 0 1 0 5.6M21 20v-2a4 4 0 0 0-3-3.9"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4m-8 6 4 4 4-4"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4m5 4V8m5 8V5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13.5 6.5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 14H6L5 6m5 4v6m4-6v6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M13 3h8v8m-1-7L10 14m9-1v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.4a2 2 0 0 1 3.4 0l8 13.6a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v4m0 4h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5H6v14h3Zm9 0h-3v14h3Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="shell-header">
+    <div class="topbar shell-width">
+      <button type="button" class="brand" data-go="intake" aria-label="UIU Mars Rover Team, Mechanical Team tracker home">
+        <span class="brand-mark"><img src="uiu-mars-rover-team.webp" width="447" height="447" alt=""></span>
+        <span class="brand-name">
+          <strong>UIU Mars Rover Team</strong>
+          <span class="brand-subtitle">Mechanical Team
+            <span class="brand-tools" aria-hidden="true">
+              <svg class="icon"><use href="#i-gear"></use></svg>
+              <svg class="icon"><use href="#i-spanner"></use></svg>
+            </span>
+          </span>
+        </span>
+      </button>
+      <div class="header-controls">
+        <button type="button" class="new-alert" id="new-alert" aria-label="View pending requests">
+          <span class="new-dot" aria-hidden="true"></span><span id="new-count">0 NEW</span>
+        </button>
+        <div class="header-preferences">
+          <button type="button" class="pulse-switch" id="pulse-toggle" role="switch" aria-checked="false" aria-label="Pulse Alert" title="Toggle Pulse Alert">
+            <svg class="icon" aria-hidden="true"><use href="#i-pulse"></use></svg><span class="pulse-label">Pulse</span><span class="switch-track" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="icon-button theme-button" id="theme-toggle" aria-label="Switch theme"></button>
+        </div>
+        <button type="button" class="workspace-chip" id="workspace-open" data-mode="connecting" aria-label="Workspace settings">
+          <span class="workspace-dot" aria-hidden="true"></span><span id="workspace-label">Connecting</span>
+        </button>
+        <button type="button" class="button primary header-cta" data-go="intake">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg><span>New Request</span>
+        </button>
+      </div>
+    </div>
+    <div class="navigation">
+      <div class="navigation-inner shell-width">
+        <nav class="nav-tabs" aria-label="Tracker views">
+          <a class="nav-tab" href="#intake" data-nav="intake" aria-label="New Request Form" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-file-plus"></use></svg><span class="nav-label">New Request Form</span><span class="nav-short" aria-hidden="true">Request</span></a>
+          <a class="nav-tab" href="#dashboard" data-nav="dashboard" aria-label="Summary Dashboard" data-admin-only hidden><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span class="nav-label">Summary Dashboard</span><span class="nav-short" aria-hidden="true">Summary</span></a>
+          <a class="nav-tab" href="#board" data-nav="board" aria-label="Kanban Board"><svg class="icon" aria-hidden="true"><use href="#i-board"></use></svg><span class="nav-label">Kanban Board</span><span class="nav-short" aria-hidden="true">Board</span></a>
+          <a class="nav-tab" href="#requests" data-nav="requests" aria-label="All Requests" data-admin-only hidden><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg><span class="nav-label">All Requests</span><span class="nav-short" aria-hidden="true">Requests</span></a>
+          <a class="nav-tab" href="#reports" data-nav="reports" aria-label="Monthly Reports"><svg class="icon" aria-hidden="true"><use href="#i-bars"></use></svg><span class="nav-label">Monthly Reports</span><span class="nav-short" aria-hidden="true">Reports</span></a>
+        </nav>
+        <button type="button" class="icon-button shortcuts-button" id="shortcuts-open" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">
+          <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell-width main" tabindex="-1">
+    <section id="view-intake" class="view intake-view" aria-labelledby="intake-heading">
+      <div class="view-heading">
+        <div><h1 id="intake-heading" tabindex="-1">New Request Form</h1><p>For fabrication, CAD, and 3D printing requests.</p></div>
+        <span class="request-preview">Next ID <output id="intake-id" form="intake-form">—</output></span>
+      </div>
+      <div class="inline-success" id="intake-success" hidden></div>
+      <p class="inline-message error" id="intake-error" role="status" hidden></p>
+      <form id="intake-form" class="panel form-panel" novalidate>
+        <div id="intake-fields"></div>
+        <div class="form-footer">
+          <span class="muted">Fields marked * are required.</span>
+          <button class="button primary" id="intake-submit" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Submit Request</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-dashboard" class="view" aria-labelledby="dashboard-title" hidden>
+      <div class="view-heading">
+        <h1 id="dashboard-title" tabindex="-1">Summary Dashboard</h1>
+        <time class="date-chip" id="dashboard-date"></time>
+      </div>
+      <div class="kpi-grid" id="kpis" aria-label="Request totals"></div>
+      <section class="panel workload" aria-labelledby="workload-title">
+        <div class="panel-heading">
+          <div class="panel-title"><span class="section-icon tone-blue"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span><h2 id="workload-title">Workload by Team Member</h2></div>
+          <button type="button" class="button subtle" id="workload-view-all">View requests <svg class="icon small" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+        <div class="table-scroll workload-scroll" tabindex="0" role="region" aria-label="Team workload table">
+          <table class="workload-table">
+            <thead><tr><th scope="col">Member Name</th><th scope="col">Total Assigned</th><th scope="col">Active / Pending</th><th scope="col">Print Queue</th><th scope="col">Completed</th><th scope="col">% of Total Work</th></tr></thead>
+            <tbody id="workload-rows"></tbody>
+            <tfoot id="workload-total"></tfoot>
+          </table>
+        </div>
+      </section>
+      <div class="analytics-grid" id="analytics"></div>
+    </section>
+
+    <section id="view-board" class="view" aria-labelledby="board-title" hidden>
+      <div class="view-heading">
+        <h1 id="board-title" tabindex="-1">Kanban Board</h1>
+        <div class="heading-actions">
+          <button type="button" class="button secondary" id="hold-toggle" aria-controls="kanban-scroll" aria-expanded="false"></button>
+        </div>
+      </div>
+      <div class="filterbar panel" id="board-filters" aria-label="Kanban filters"></div>
+      <div class="board-options">
+        <p class="results-count" id="board-count" aria-live="polite"></p>
+        <label class="highlight-label">Highlight mode <select id="highlight-mode"><option value="all">All Pending</option><option value="recent">Submitted within last 24h</option></select></label>
+      </div>
+      <div class="kanban-scroll" id="kanban-scroll" tabindex="0" role="region" aria-label="Kanban workflow lanes">
+        <div class="kanban-grid" id="kanban"></div>
+      </div>
+    </section>
+
+    <section id="view-requests" class="view" aria-labelledby="requests-title" hidden>
+      <div class="view-heading">
+        <h1 id="requests-title" tabindex="-1">All Requests</h1>
+        <div class="heading-actions print-hide">
+          <button type="button" class="button secondary" id="print-requests"><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>Print View</button>
+          <button type="button" class="button primary" id="export-csv" title="Export the filtered view to CSV"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Export CSV</button>
+        </div>
+      </div>
+      <div class="filterbar panel print-hide" id="requests-filters" aria-label="Request table filters"></div>
+      <p class="results-count" id="requests-count" aria-live="polite"></p>
+      <div class="panel records-panel">
+        <div class="table-scroll records-scroll" tabindex="0" role="region" aria-label="All requests table">
+          <table class="records-table">
+            <thead id="requests-headers"></thead>
+            <tbody id="request-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="view-reports" class="view" aria-labelledby="reports-title" hidden>
+      <div class="view-heading">
+        <h1 id="reports-title" tabindex="-1">Monthly Reports</h1>
+        <div class="heading-actions print-hide">
+          <label class="month-picker" for="report-month"><span>Month</span><select id="report-month"></select></label>
+          <button type="button" class="button secondary" id="print-report" data-admin-only hidden><svg class="icon" aria-hidden="true"><use href="#i-printer"></use></svg>Print Report</button>
+          <button type="button" class="button primary" id="export-report" data-admin-only hidden><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Export CSV</button>
+        </div>
+      </div>
+      <div class="report-period">
+        <h2 id="report-caption"></h2>
+        <p id="report-note" class="muted" aria-live="polite"></p>
+        <p id="report-scope" class="muted" hidden>Counts cover requests submitted in the selected month.</p>
+      </div>
+      <div id="report-metrics" class="report-metrics" aria-label="Monthly totals"></div>
+      <div id="report-breakdown" class="report-breakdown"></div>
+    </section>
+  </main>
+
+  <dialog class="modal task-modal" id="task-dialog" aria-labelledby="task-dialog-title">
+    <form id="task-form" novalidate>
+      <div class="modal-header">
+        <div><p id="task-meta" class="modal-meta"></p><h2 id="task-dialog-title">Task details</h2></div>
+        <button type="button" class="icon-button" data-close="task-dialog" aria-label="Close task details"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="inline-message error" id="task-unavailable" role="status" hidden></p>
+        <a class="reference-link" id="task-reference" target="_blank" rel="noopener noreferrer" hidden>Open reference <svg class="icon small" aria-hidden="true"><use href="#i-link"></use></svg></a>
+        <div id="task-fields" hidden></div>
+        <dl id="task-overview" class="field-grid task-overview" hidden></dl>
+      </div>
+      <div class="modal-footer" id="task-footer" hidden>
+        <div class="confirmation" id="task-confirm" hidden>
+          <p id="task-confirm-text"></p>
+          <div><button type="button" class="button secondary" id="task-cancel-delete">Cancel</button><button type="button" class="button danger" id="task-confirm-delete">Delete task</button></div>
+        </div>
+        <div class="footer-actions" id="task-actions">
+          <button type="button" class="button ghost-danger" id="task-delete"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>Delete Task</button>
+          <button type="submit" class="button primary" id="task-save">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal workspace-modal" id="workspace-dialog" aria-labelledby="workspace-title">
+    <div class="modal-header">
+      <h2 id="workspace-title">Workspace</h2>
+      <button type="button" class="icon-button" data-close="workspace-dialog" aria-label="Close workspace settings"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="modal-body workspace-body">
+      <p id="workspace-detail" class="muted"></p>
+      <p class="inline-message error" id="workspace-error" role="status" hidden></p>
+      <div class="button-row">
+        <button type="button" class="button secondary" id="workspace-refresh">Refresh</button>
+        <button type="button" class="button secondary" id="export-json" data-admin-only hidden><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Export Backup</button>
+        <button type="button" class="button secondary" id="import-json" data-admin-only hidden><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>Import Backup</button>
+        <button type="button" class="button secondary" id="import-browser" hidden>Import Previous Browser Requests</button>
+      </div>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      <button type="button" class="button subtle" id="sign-out" hidden>Sign out</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal workspace-modal login-modal" id="login-dialog" aria-labelledby="login-title">
+    <div class="modal-header">
+      <h2 id="login-title">Workspace sign-in</h2>
+    </div>
+    <form class="modal-body workspace-body" id="login-form">
+      <label class="field" for="access-key"><span>Access key</span><input id="access-key" type="password" autocomplete="current-password" spellcheck="false" required autofocus></label>
+      <p class="inline-message error" id="login-error" role="alert" hidden></p>
+      <div class="button-row"><button class="button primary" type="submit" id="login-submit">Sign in</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal shortcuts-modal" id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <div class="modal-header">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button type="button" class="icon-button" data-close="shortcuts-dialog" aria-label="Close keyboard shortcuts"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <dl class="modal-body shortcut-list">
+      <div><dt>New Request Form</dt><dd><kbd>1</kbd> <kbd>N</kbd></dd></div><div data-admin-only hidden><dt>Summary Dashboard</dt><dd><kbd>2</kbd></dd></div><div><dt>Kanban Board</dt><dd><kbd>3</kbd></dd></div><div data-admin-only hidden><dt>All Requests</dt><dd><kbd>4</kbd></dd></div><div><dt>Monthly Reports</dt><dd><kbd>5</kbd></dd></div><div><dt>Search requests</dt><dd><kbd>/</kbd></dd></div><div><dt>Close a modal</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-label="Notifications"></div>
+</body>
+</html>
