@@ -126,11 +126,25 @@ export function createHandler(service, {
       if (input.action === "logout") return json({ ok: true }, 200, { "Set-Cookie": sessionCookie(cookieName, "", 0) });
       if (!role) throw new WorkspaceError("Sign in to make changes.", 401);
       if (!ACTIONS.has(input.action)) throw new WorkspaceError("Choose a valid action.");
-      if (input.action !== "create") requireAdmin(role);
-      if (role === "member" && input.values && typeof input.values === "object") {
-        delete input.values.assignedTo;
-        delete input.values.status;
-        delete input.values.notes;
+      if (role === "member") {
+        if (input.action === "create" && input.values && typeof input.values === "object") {
+          delete input.values.status;
+          delete input.values.notes;
+        } else if (input.action === "update") {
+          const patch = input.patch && typeof input.patch === "object" && !Array.isArray(input.patch)
+            ? input.patch
+            : {};
+          input.patch = Object.hasOwn(patch, "assignedTo")
+            ? { assignedTo: patch.assignedTo }
+            : {};
+          if (input.base && typeof input.base === "object" && !Array.isArray(input.base)) {
+            input.base = Object.hasOwn(input.base, "assignedTo")
+              ? { assignedTo: input.base.assignedTo }
+              : {};
+          }
+        } else {
+          requireAdmin(role);
+        }
       }
       return json(workspaceResponse(await service.query(input), role, local, signInRequired));
     } catch (error) {

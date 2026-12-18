@@ -49,7 +49,7 @@ const ROLE_LABELS = { admin: "Admin", member: "Team Member" };
 const PREF_KEY = "rover-tracker.preferences.v1";
 const REPORT_METRICS = [
   ["received", "Received", "amber"], ["completed", "Completed", "green"],
-  ["open", "Open", "blue"], ["overdue", "Overdue", "red"], ["removed", "Removed", "slate"]
+  ["open", "Open", "blue"], ["overdue", "Overdue", "red"]
 ];
 const REPORT_GROUPS = [["statuses", "Status"], ["categories", "Category"], ["assignees", "Assignee"]];
 const SHORT_DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
@@ -369,12 +369,11 @@ function taskCard(record, highlight) {
       task.requestingTeam ? chip(task.requestingTeam, "slate") : null,
       task.dueDate ? element("time", { datetime: task.dueDate, class: pastDue(task) ? "overdue" : "", title: pastDue(task) ? "Overdue" : "Due date" }, dueLabel(task)) : null)
   );
-  if (!editable) {
-    card.append(element("p", { class: "card-assignee" }, "Assignee · " + (task.assignedTo || CONFIG.UNASSIGNED)));
-    return card;
-  }
   card.append(
-    element("label", { class: "card-field" }, "Assignee", quickSelect(record, "assignedTo", "Assignee")),
+    element("label", { class: "card-field" }, "Assignee", quickSelect(record, "assignedTo", "Assignee"))
+  );
+  if (!editable) return card;
+  card.append(
     element("label", { class: "card-field card-footer" }, "Move to", quickSelect(record, "status", "Quick-move status"))
   );
   card.addEventListener("dragstart", (event) => {
@@ -523,10 +522,15 @@ function tableRow(record) {
     element("td", {}, priorityChip(task.priority)),
     element("td", { class: "date-cell" + (pastDue(task) ? " overdue" : "") }, dueLabel(task, TABLE_DATE)),
     selectableCell("assignedTo", "Assignee", "assignee-cell"),
-    selectableCell("status", "Status", "status-cell"),
-    element("td", { class: "print-hide" }, element("div", { class: "row-actions" },
-      button("Edit request " + task.id, "icon-button", () => openTask(key), icon("edit")),
-      button("Delete request " + task.id, "icon-button ghost-danger", () => openTask(key, true), icon("trash"))))
+    canManage()
+      ? selectableCell("status", "Status", "status-cell")
+      : element("td", { class: "status-cell" }, task.status),
+    element("td", { class: "print-hide" },
+      canManage()
+        ? element("div", { class: "row-actions" },
+            button("Edit request " + task.id, "icon-button", () => openTask(key), icon("edit")),
+            button("Delete request " + task.id, "icon-button ghost-danger", () => openTask(key, true), icon("trash")))
+        : "")
   );
 }
 
@@ -551,7 +555,7 @@ function buildForm(prefix) {
           fieldError(control, "");
           if (prefix === "task" && name === "referenceLink") updateReference(control.value.trim());
         });
-        const adminOnly = prefix === "intake" && name === "assignedTo";
+        const adminOnly = false;
         return element("div", {
           class: "field" + (definition.full ? " full" : ""),
           "data-admin-only": adminOnly ? "" : null,
@@ -955,7 +959,7 @@ function exportMonthlyReport() {
 function renderCurrent() {
   const admin = canManage();
   for (const control of document.querySelectorAll("[data-admin-only]")) control.hidden = !admin;
-  $("intake-assignedTo").disabled = !admin;
+  $("intake-assignedTo").disabled = false;
   const { theme, pulse } = preferences;
   document.documentElement.dataset.theme = theme;
   document.documentElement.dataset.pulse = pulse ? "on" : "off";

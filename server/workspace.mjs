@@ -30,6 +30,9 @@ function fieldsFrom(input) {
     if (field === "referenceLink" && value && !referenceUrl(value)) throw new WorkspaceError("Enter a valid reference URL.");
     if (field === "dueDate" && value && !validDate(value)) throw new WorkspaceError("Enter a valid due date.");
     if (field === "status" && value && !CONFIG.STATUSES.includes(value)) throw new WorkspaceError("Choose a valid workflow status.");
+    if (field === "assignedTo" && value && value !== CONFIG.UNASSIGNED && !CONFIG.MEMBERS.includes(value)) {
+      throw new WorkspaceError("Choose a valid assignee.");
+    }
     fields[field] = value;
   }
   return fields;
@@ -81,6 +84,10 @@ function applyDelete(workspace, input, today) {
   const month = dateKey(new Date(task.createdAt)).slice(0, 7);
   if (month === today.slice(0, 7)) workspace.removedThisMonth[month] = (workspace.removedThisMonth[month] || 0) + 1;
   workspace.records.splice(index, 1);
+  workspace.records.forEach((record, position) => {
+    record.task.id = formatId(position + 1);
+  });
+  workspace.nextId = workspace.records.length + 1;
   return { changed: true };
 }
 
